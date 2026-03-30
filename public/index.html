@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChapterMind — Ask Your Textbook</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Chapter<span>Mind</span></div>
+    <div class="badge">RAG-Powered Q&amp;A</div>
+  </header>
+
+  <main>
+
+    <!-- LEFT SIDEBAR: Upload + File Info -->
+    <aside>
+
+      <section class="sidebar-section">
+        <p class="sidebar-label">Step 1 — Upload Chapter</p>
+
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept=".txt,.md" />
+          <span class="upload-icon">📄</span>
+          <p><strong>Drop your .txt file here</strong><br/>or click to browse</p>
+        </div>
+
+        <!-- Shows after upload -->
+        <div class="file-card" id="fileCard">
+          <div class="file-name" id="fileName"></div>
+          <div class="file-meta" id="fileMeta"></div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="sidebar-section" id="statsSection" style="display:none">
+        <p class="sidebar-label">Chapter Stats</p>
+        <div class="stat-row"><span>Words</span><strong id="statWords">—</strong></div>
+        <div class="stat-row"><span>Chunks</span><strong id="statChunks">—</strong></div>
+        <div class="stat-row"><span>Est. Pages</span><strong id="statPages">—</strong></div>
+      </section>
+
+      <!-- Clear button -->
+      <button class="clear-btn" id="clearBtn" style="display:none">
+        ✕ Remove chapter
+      </button>
+
+    </aside>
+
+    <!-- RIGHT: Chat Area -->
+    <div class="chat-wrap">
+
+      <!-- Empty state (shown before upload) -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📖</div>
+        <h2>Upload a chapter to begin</h2>
+        <p>Load any textbook chapter as a .txt file,<br/>then ask questions about it.</p>
+      </div>
+
+      <!-- Messages container -->
+      <div class="messages" id="messages"></div>
+
+      <!-- Quick suggestion chips -->
+      <div class="chips" id="chips" style="display:none">
+        <button class="chip" onclick="useChip(this)">Summarize this chapter</button>
+        <button class="chip" onclick="useChip(this)">What are the key concepts?</button>
+        <button class="chip" onclick="useChip(this)">Give me 5 quiz questions</button>
+        <button class="chip" onclick="useChip(this)">Explain the main topic simply</button>
+      </div>
+
+      <!-- Input bar -->
+      <div class="input-bar">
+        <textarea
+          id="questionInput"
+          placeholder="Upload a chapter first…"
+          rows="1"
+          disabled
+        ></textarea>
+        <button class="send-btn" id="sendBtn" disabled title="Send">&#10148;</button>
+      </div>
+      <p class="hint">Enter to send &nbsp;·&nbsp; Shift+Enter for new line</p>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
